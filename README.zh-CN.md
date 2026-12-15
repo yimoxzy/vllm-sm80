@@ -10,7 +10,7 @@
 
 在相同的 8×A100 测试环境下，对 DeepSeek V4.1 Flash 的 TP8 单实例与 PD（2 张 Prefill、6 张 Decode）部署进行了比较。**256 并发时，PD 输出吞吐量提高了 59%～60%。** 另一次 999,541 token 冷启动测试中，首字从 **543 秒降至 190 秒**。
 
-[![256 并发下的输出吞吐量：散文 TP8 为 1,337、PD 为 2,134 token/s；代码 TP8 为 1,891、PD 为 3,007 token/s。](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-YIMOXZY-A100-2.zh-CN.md)
+[![256 并发下的输出吞吐量：散文 TP8 为 1,337、PD 为 2,134 token/s；代码 TP8 为 1,891、PD 为 3,007 token/s。](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 
 **首字延迟并非全面下降：** 256 并发散文负载 P95 从 17.25 秒增至 18.97 秒；代码负载则从 17.20 秒降至 14.03 秒。
 
@@ -29,7 +29,7 @@
 本仓库同时提供 DeepSeek V4.1 Flash 的部署示例。上游报告的其他性能数字（单流 278～719 token/s、并发 32 时 2.0～4.3K token/s、最大 Prefill 12.9K token/s）来自 [canoziia 上游基准测试](https://github.com/canoziia/vllm-sm80)，与上方的 A100 实测是不同的测试记录。
 
 - [DeepSeek V4.1 Flash 部署指南](models/deepseek-v4.1-flash/README.md)
-- [性能报告与测量口径](docs/BENCHMARKS-YIMOXZY-A100-2.zh-CN.md)
+- [TP8 与 PD 性能报告](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 - [仓库发行与维护指南](RELEASE.md)
 - [GitHub Releases](https://github.com/yimoxzy/vllm-sm80/releases)
 

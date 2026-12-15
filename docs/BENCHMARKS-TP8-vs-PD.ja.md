@@ -6,7 +6,7 @@
 
 > 2026-12-14のA100-2構成の記録です。v1.0.0とキャンセル処理の修正より前に測定しており、修正による性能への影響は個別に測定していません。
 
-**言語：[简体中文](BENCHMARKS-YIMOXZY-A100-2.zh-CN.md) · [English](BENCHMARKS-YIMOXZY-A100-2.md) · 日本語（現在） · [プロジェクト概要](../README.ja.md)**
+**言語：[简体中文](BENCHMARKS-TP8-vs-PD.zh-CN.md) · [English](BENCHMARKS-TP8-vs-PD.md) · 日本語（現在） · [プロジェクト概要](../README.ja.md)**
 
 ## テスト環境と構成
 
