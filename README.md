@@ -1,8 +1,14 @@
 # vllm-sm80
 
-This is [yimoxzy's distribution](https://github.com/yimoxzy/vllm-sm80) of [canoziia/vllm-sm80](https://github.com/canoziia/vllm-sm80). It pairs a scheduler fix for cancelled KV transfers with the matching LMCache MP adapter change. See [upstream issue #12](https://github.com/canoziia/vllm-sm80/issues/12) and [our release guide](RELEASE.md). The benchmark tables below are inherited from the upstream project. Check [Actions](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml) for build status and [Releases](https://github.com/yimoxzy/vllm-sm80/releases) for published versions.
+This is [yimoxzy's distribution](https://github.com/yimoxzy/vllm-sm80) of [canoziia/vllm-sm80](https://github.com/canoziia/vllm-sm80). It pairs a scheduler fix for cancelled KV transfers with the matching LMCache MP adapter change. [Issue #12](https://github.com/canoziia/vllm-sm80/issues/12) · [Release guide](RELEASE.md) · [Builds](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml) · [Releases](https://github.com/yimoxzy/vllm-sm80/releases)
 
-**High-throughput open-source DeepSeek-V4.1-Flash inference stack on NVIDIA SM80 — 278–719 tok/s single-stream, up to 2.0–4.3K tok/s (`c=32`), up to 12.9K tok/s prefill (`9.8K` at `1M`), and `10M–15M` active KV tokens on 4× 80G TP4 via Sparse Host KV Offload — built directly on official `vllm-project/vllm`, `LMCache`, and `vllm-router`.**
+## Our measurements on 8× A100 80 GB
+
+We compared DeepSeek V4.1 Flash on the same eight GPUs using one tensor-parallel instance (TP8) and a split deployment (PD, 2 GPUs for prefill and 6 for decode). **At 256 concurrent requests, PD delivered 59–60% more output tokens per second.** On a separate cold 999,541-token input, time to first token fell from **543 s to 190 s**.
+
+[![Output throughput at concurrency 256. Prose went from 1,337 to 2,134 tok/s and code from 1,891 to 3,007 tok/s.](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-YIMOXZY-A100-2.md)
+
+P95 time to first token at the same concurrency **rose from 17.25 s to 18.97 s for prose** and fell from 17.20 s to 14.03 s for code. These measurements predate v1.0.0. [Full results, test conditions and production telemetry →](docs/BENCHMARKS-YIMOXZY-A100-2.md)
 
 ## Prebuilt Images (GHCR)
 
@@ -13,6 +19,8 @@ One unified SM80 vLLM image serves all DeepSeek parallelism splits (auto-selecti
 - **PD Disaggregation Router**: `ghcr.io/yimoxzy/vllm-sm80/vllm-router:latest`
 
 ## Models
+
+The performance figures in this section come from [upstream benchmarks](https://github.com/canoziia/vllm-sm80). Upstream reports 278–719 tok/s single-stream, up to 2.0–4.3K tok/s at concurrency 32, and up to 12.9K tok/s prefill (9.8K at 1M context) across its tested configurations.
 
 ### DeepSeek V4.1 Flash
 
