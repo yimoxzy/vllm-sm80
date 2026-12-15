@@ -2,6 +2,8 @@
 
 This is [yimoxzy's distribution](https://github.com/yimoxzy/vllm-sm80) of [canoziia/vllm-sm80](https://github.com/canoziia/vllm-sm80). It pairs a scheduler fix for cancelled KV transfers with the matching LMCache MP adapter change. [Issue #12](https://github.com/canoziia/vllm-sm80/issues/12) · [Release guide](RELEASE.md) · [Builds](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml) · [Releases](https://github.com/yimoxzy/vllm-sm80/releases)
 
+**Languages: English (current) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)**
+
 ## Our measurements on 8× A100 80 GB
 
 We compared DeepSeek V4.1 Flash on the same eight GPUs using one tensor-parallel instance (TP8) and a split deployment (PD, 2 GPUs for prefill and 6 for decode). **At 256 concurrent requests, PD delivered 59–60% more output tokens per second.** On a separate cold 999,541-token input, time to first token fell from **543 s to 190 s**.

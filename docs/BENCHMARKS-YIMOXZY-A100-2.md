@@ -1,5 +1,7 @@
 # DeepSeek V4.1 Flash on 8× A100 80GB: TP8 vs PD
 
+**Language: [简体中文](BENCHMARKS-YIMOXZY-A100-2.zh-CN.md) · English (current) · [日本語](BENCHMARKS-YIMOXZY-A100-2.ja.md) · [Project overview](../README.md)**
+
 At 256 concurrent requests, splitting prefill and decode increased aggregate output throughput by **59–60%**. The effect on P95 time to first token (TTFT) depended on the workload. Code improved by 3.17 s, while prose took 1.72 s longer.
 
 > These results come from our deployment records dated December 14, 2026. They predate the v1.0.0 release and its cancellation fix. We did not benchmark the performance impact of the fix.
