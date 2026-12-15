@@ -171,6 +171,7 @@ if [[ $WITH_LMCACHE == 1 ]]; then
     LMCACHE_LABEL="$LMCACHE_PAYLOAD_IMAGE+patches"
   fi
   cp "$REPO_ROOT/scripts/test-lmcache-patches.py" "$WORKDIR/context/test-lmcache-patches.py"
+  cp "$REPO_ROOT/scripts/test-kv-cancel.py" "$WORKDIR/context/test-kv-cancel.py"
 
   # Stage the pinned LMCache C++/CUDA extension sources (~750 KiB) so the
   # container build can transparently recompile the native .so modules against
@@ -310,6 +311,7 @@ CONTAINERFILE
 if [[ $WITH_LMCACHE == 1 ]]; then
   cat >>"$WORKDIR/context/Containerfile" <<'CONTAINERFILE'
 COPY test-lmcache-patches.py /tmp/test-lmcache-patches.py
+COPY test-kv-cancel.py /tmp/test-kv-cancel.py
 RUN (set -eu; \
         CUDA_TEST_LIB=""; \
         if [ -f /usr/local/cuda/compat/libcuda.so.1 ]; then \
@@ -319,14 +321,15 @@ RUN (set -eu; \
             ln -sf /usr/local/cuda/lib64/stubs/libcuda.so /tmp/cuda-stub/libcuda.so.1; \
             CUDA_TEST_LIB="/tmp/cuda-stub"; \
         fi; \
-        LD_LIBRARY_PATH="${CUDA_TEST_LIB}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" python3 /tmp/test-lmcache-patches.py) \
-    && rm -rf /tmp/test-lmcache-patches.py /tmp/cuda-stub
+        export LD_LIBRARY_PATH="${CUDA_TEST_LIB}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"; \
+        python3 /tmp/test-lmcache-patches.py && python3 -B /tmp/test-kv-cancel.py -v) \
+    && rm -rf /tmp/test-lmcache-patches.py /tmp/test-kv-cancel.py /tmp/cuda-stub
 CONTAINERFILE
 fi
 
 cat >>"$WORKDIR/context/Containerfile" <<CONTAINERFILE
 ENV VLLM_DSV41_OPT_PROFILE=auto
-LABEL org.opencontainers.image.source="https://github.com/canoziia/vllm-sm80" \\
+LABEL org.opencontainers.image.source="https://github.com/yimoxzy/vllm-sm80" \\
       org.opencontainers.image.revision="$SOURCE_COMMIT" \\
       io.canoziia.integration.revision="$INTEGRATION_REVISION" \\
       io.canoziia.vllm.source="$VLLM_SOURCE_LABEL" \\

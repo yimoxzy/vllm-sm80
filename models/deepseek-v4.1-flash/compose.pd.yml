@@ -21,7 +21,7 @@ x-podman:
 
 services:
   deepseek-v4.1-flash-pd-lmcache:
-    image: ${LMCACHE_IMAGE:-ghcr.io/canoziia/vllm-sm80/lmcache-server:latest}
+    image: ${LMCACHE_IMAGE:-ghcr.io/yimoxzy/vllm-sm80/lmcache-server:latest}
     container_name: deepseek-v4.1-flash-pd-lmcache
     entrypoint: ["lmcache"]
     restart: "no"
@@ -66,7 +66,7 @@ services:
       retries: 30
 
   deepseek-v4.1-flash-pd-decode:
-    image: ${VLLM_IMAGE:-ghcr.io/canoziia/vllm-sm80:latest}
+    image: ${VLLM_IMAGE:-ghcr.io/yimoxzy/vllm-sm80:latest}
     container_name: deepseek-v4.1-flash-pd-decode
     restart: "no"
     stop_grace_period: 5m
@@ -161,7 +161,7 @@ services:
       retries: 3
 
   deepseek-v4.1-flash-pd-prefill:
-    image: ${VLLM_IMAGE:-ghcr.io/canoziia/vllm-sm80:latest}
+    image: ${VLLM_IMAGE:-ghcr.io/yimoxzy/vllm-sm80:latest}
     container_name: deepseek-v4.1-flash-pd-prefill
     restart: "no"
     stop_grace_period: 5m
@@ -252,7 +252,7 @@ services:
       retries: 3
 
   deepseek-v4.1-flash-pd-router:
-    image: ${ROUTER_IMAGE:-ghcr.io/canoziia/vllm-sm80/vllm-router:latest}
+    image: ${ROUTER_IMAGE:-ghcr.io/yimoxzy/vllm-sm80/vllm-router:latest}
     container_name: deepseek-v4.1-flash-pd-router
     restart: "no"
     network_mode: host

@@ -21,7 +21,7 @@ x-podman:
 
 services:
   deepseek-v4.1-flash-dp3-ep6:
-    image: ${VLLM_IMAGE:-ghcr.io/canoziia/vllm-sm80:latest}
+    image: ${VLLM_IMAGE:-ghcr.io/yimoxzy/vllm-sm80:latest}
     container_name: deepseek-v4.1-flash-dp3-ep6
     restart: "no"
     stop_grace_period: 5m

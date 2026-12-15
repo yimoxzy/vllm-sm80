@@ -1,14 +1,16 @@
 # vllm-sm80
 
+This is [yimoxzy's distribution](https://github.com/yimoxzy/vllm-sm80) of [canoziia/vllm-sm80](https://github.com/canoziia/vllm-sm80). It pairs a scheduler fix for cancelled KV transfers with the matching LMCache MP adapter change. See [upstream issue #12](https://github.com/canoziia/vllm-sm80/issues/12) and [our release guide](RELEASE.md). The benchmark tables below are inherited from the upstream project. Check [Actions](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml) for build status and [Releases](https://github.com/yimoxzy/vllm-sm80/releases) for published versions.
+
 **High-throughput open-source DeepSeek-V4.1-Flash inference stack on NVIDIA SM80 — 278–719 tok/s single-stream, up to 2.0–4.3K tok/s (`c=32`), up to 12.9K tok/s prefill (`9.8K` at `1M`), and `10M–15M` active KV tokens on 4× 80G TP4 via Sparse Host KV Offload — built directly on official `vllm-project/vllm`, `LMCache`, and `vllm-router`.**
 
 ## Prebuilt Images (GHCR)
 
 One unified SM80 vLLM image serves all DeepSeek parallelism splits (auto-selecting the optimal profile via `VLLM_DSV41_OPT_PROFILE=auto` and NVLink/PCIe topology detection) while leaving non-DeepSeek models on untouched official vLLM defaults:
 
-- **vLLM SM80**: `ghcr.io/canoziia/vllm-sm80:latest`
-- **Shared LMCache Server**: `ghcr.io/canoziia/vllm-sm80/lmcache-server:latest`
-- **PD Disaggregation Router**: `ghcr.io/canoziia/vllm-sm80/vllm-router:latest`
+- **vLLM SM80**: `ghcr.io/yimoxzy/vllm-sm80:latest`
+- **Shared LMCache Server**: `ghcr.io/yimoxzy/vllm-sm80/lmcache-server:latest`
+- **PD Disaggregation Router**: `ghcr.io/yimoxzy/vllm-sm80/vllm-router:latest`
 
 ## Models
 

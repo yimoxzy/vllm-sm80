@@ -1,5 +1,5 @@
 # DeepSeek-V4.1-Flash on 4x SM80 80G (Pure TP4: TP=4, EP=1, NI=576), running
-# the unified `ghcr.io/canoziia/vllm-sm80:latest` image (official vLLM + SM80
+# the unified `ghcr.io/yimoxzy/vllm-sm80:latest` image (official vLLM + SM80
 # kernels, `VLLM_DSV41_OPT_PROFILE=auto`) with LMCache L1+L2 KV tier.
 #
 # Topology-aware: automatically detects parallelism (Pure TP4 -> `tp4_fused`;
@@ -11,7 +11,7 @@ x-podman:
 
 services:
   deepseek-v4.1-flash-tp4:
-    image: ${VLLM_IMAGE:-ghcr.io/canoziia/vllm-sm80:latest}
+    image: ${VLLM_IMAGE:-ghcr.io/yimoxzy/vllm-sm80:latest}
     container_name: deepseek-v4.1-flash-tp4
     restart: "no"
     network_mode: host
@@ -106,7 +106,7 @@ services:
       retries: 3
 
   deepseek-v4.1-flash-tp4-lmcache:
-    image: ${LMCACHE_IMAGE:-ghcr.io/canoziia/vllm-sm80/lmcache-server:latest}
+    image: ${LMCACHE_IMAGE:-ghcr.io/yimoxzy/vllm-sm80/lmcache-server:latest}
     container_name: deepseek-v4.1-flash-tp4-lmcache
     entrypoint: ["lmcache"]
     restart: "no"

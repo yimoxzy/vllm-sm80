@@ -1,0 +1,31 @@
+name: Track upstream
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+permissions:
+  contents: write
+concurrency: upstream-mirrors
+jobs:
+  mirror:
+    if: github.repository == 'yimoxzy/vllm-sm80' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main, vllm]
+    steps:
+      - name: Fast-forward tracking refs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          set -euo pipefail
+          tip=$(gh api "repos/canoziia/vllm-sm80/git/ref/heads/$BRANCH" --jq .object.sha)
+          ref="repos/$GITHUB_REPOSITORY/git/refs/heads/upstream/$BRANCH"
+          base=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/upstream/$BRANCH" --jq .object.sha)
+          echo "### upstream/$BRANCH: $base → $tip" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$base" != "$tip" ]]; then
+            gh api -X PATCH "$ref" -f sha="$tip" -F force=false --jq .object.sha
+            echo "Review the upstream diff before integrating into release branches." >> "$GITHUB_STEP_SUMMARY"
+          fi

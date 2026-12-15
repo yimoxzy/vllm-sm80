@@ -4,9 +4,9 @@ Ready-to-run Podman Compose deployments and prebuilt GHCR images for
 `deepseek-ai/DeepSeek-V4.1-Flash-1017` on NVIDIA SM80 GPUs (A100 / CMP 170HX),
 using unmodified official weights.
 
-- **Unified vLLM SM80 image**: `ghcr.io/canoziia/vllm-sm80:latest` *(auto-detects topology and NVLink/PCIe via `VLLM_DSV41_OPT_PROFILE=auto`; non-DeepSeek models run untouched upstream vLLM)*
-- **Shared LMCache Server**: `ghcr.io/canoziia/vllm-sm80/lmcache-server:latest`
-- **PD Disaggregation Router**: `ghcr.io/canoziia/vllm-sm80/vllm-router:latest`
+- **Unified vLLM SM80 image**: `ghcr.io/yimoxzy/vllm-sm80:latest` *(auto-detects topology and NVLink/PCIe via `VLLM_DSV41_OPT_PROFILE=auto`; non-DeepSeek models run untouched upstream vLLM)*
+- **Shared LMCache Server**: `ghcr.io/yimoxzy/vllm-sm80/lmcache-server:latest`
+- **PD Disaggregation Router**: `ghcr.io/yimoxzy/vllm-sm80/vllm-router:latest`
 
 ---
 

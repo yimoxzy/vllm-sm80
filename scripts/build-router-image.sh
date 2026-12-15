@@ -73,7 +73,7 @@ COPY src/vllm_router/ /usr/local/lib/python3.12/site-packages/vllm_router/
 COPY test-router-patches.py /tmp/
 RUN python3 -m compileall -q /usr/local/lib/python3.12/site-packages/vllm_router \\
  && python3 /tmp/test-router-patches.py
-LABEL org.opencontainers.image.source="https://github.com/canoziia/vllm-sm80" \\
+LABEL org.opencontainers.image.source="https://github.com/yimoxzy/vllm-sm80" \\
       org.opencontainers.image.revision="$REVISION" \\
       io.canoziia.router.version="$ROUTER_VERSION" \\
       io.canoziia.router.patch-series="patches/router/series"

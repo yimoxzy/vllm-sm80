@@ -12,7 +12,7 @@ services:
   deepseek-v4.1-flash:
     # Unified SM80 vLLM image (official vLLM + SM80 kernels + patched LMCache).
     # Keep client and server on the same LMCache payload version.
-    image: ${VLLM_IMAGE:-ghcr.io/canoziia/vllm-sm80:latest}
+    image: ${VLLM_IMAGE:-ghcr.io/yimoxzy/vllm-sm80:latest}
     container_name: deepseek-v4.1-flash
     restart: "no"
     network_mode: host
@@ -118,7 +118,7 @@ services:
     # Shared server image: built once by scripts/build-lmcache-server-image.sh from
     # the digest-pinned official LMCache release, and used by every model
     # deployment. The client images layer the identical patched payload.
-    image: ${LMCACHE_IMAGE:-ghcr.io/canoziia/vllm-sm80/lmcache-server:latest}
+    image: ${LMCACHE_IMAGE:-ghcr.io/yimoxzy/vllm-sm80/lmcache-server:latest}
     container_name: deepseek-v4.1-flash-lmcache
     entrypoint: ["lmcache"]
     restart: "no"
