@@ -6,15 +6,13 @@
 
 [故障 Issue #12](https://github.com/canoziia/vllm-sm80/issues/12) · [v1.0.0 发布说明](https://github.com/yimoxzy/vllm-sm80/releases/tag/v1.0.0) · [Docker 构建状态](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml)
 
-## 8×A100 80GB：TP8 与 PD 性能对比
+## 8×A100 80GB 上的 TP8 与 PD 分离性能对比
 
-在相同的 8×A100 测试环境下，对 DeepSeek V4.1 Flash 的 TP8 单实例与 PD（2 张 Prefill、6 张 Decode）部署进行了比较。**256 并发时，PD 输出吞吐量提高了 59%～60%。** 另一次 999,541 token 冷启动测试中，首字从 **543 秒降至 190 秒**。
+在 8 个并发档位中，PD 分离的两项吞吐峰值都出现在 **96 并发**，散文 **2,418 tok/s**，代码 **3,388 tok/s**。到 256 并发时，PD 吞吐仍比 TP8 高 **59%～60%**。
 
-[![256 并发下的输出吞吐量：散文 TP8 为 1,337、PD 为 2,134 token/s；代码 TP8 为 1,891、PD 为 3,007 token/s。](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
+[![散文和代码在 8 个并发档位的 TP8、PD 输出吞吐对比](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 
-**首字延迟并非全面下降：** 256 并发散文负载 P95 从 17.25 秒增至 18.97 秒；代码负载则从 17.20 秒降至 14.03 秒。
-
-[查看完整 TP8 与 PD 性能对比及测试条件 →](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
+256 并发下，代码的 P95 首字延迟从 17.20 秒降到 14.03 秒，散文则从 17.25 秒升到 18.97 秒。 [逐档查看吞吐、P95 首字延迟和长上下文实测 →](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 
 ## 预构建镜像（GHCR）
 
@@ -32,7 +30,3 @@
 - [TP8 与 PD 性能报告](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 - [仓库发行与维护指南](RELEASE.md)
 - [GitHub Releases](https://github.com/yimoxzy/vllm-sm80/releases)
-
-## 测试说明
-
-这是一次基于单个测试环境的 TP8 与 PD 整体配置对比；每种配置各运行一次，不能据此分离某个优化项的独立影响，也不代表其他硬件或负载下的性能保证。PD 并发 96 的 TP8 对照值、逐请求原始轨迹和基准驱动程序未保留。

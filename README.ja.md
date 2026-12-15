@@ -6,15 +6,13 @@
 
 [Issue #12](https://github.com/canoziia/vllm-sm80/issues/12) · [v1.0.0 リリース](https://github.com/yimoxzy/vllm-sm80/releases/tag/v1.0.0) · [Docker ビルド](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml)
 
-## 8×A100 80GB：TP8とPDの性能比較
+## A100 80GB 8基でのTP8とPD分離の性能比較
 
-同じ8×A100のテスト構成で、DeepSeek V4.1 FlashのTP8単一インスタンスとPD（Prefill 2基、Decode 6基）を比較しました。**同時実行数256では、PDの生成スループットが59～60%向上しました。** 別途実施した999,541トークンのコールド入力では、最初のトークンまでの時間が**543秒から190秒**になりました。
+同時リクエスト数を8段階で比較しました。PDのスループットはどちらの負荷でも **96並列** で最も高く、文章で **2,418 tok/s**、コードで **3,388 tok/s** でした。256並列でもPDはTP8を **59～60%** 上回りました。
 
-[![同時実行数256の生成スループット。文章はTP8の1,337からPDの2,134 tokens/s、コードは1,891から3,007 tokens/s。](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.ja.md)
+[![文章とコードの8段階の同時実行数別スループット比較](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.ja.md)
 
-**初回トークン遅延が一律に改善するわけではありません。** 同時実行数256の文章ワークロードではP95が17.25秒から18.97秒に増加し、コードでは17.20秒から14.03秒に短縮しました。
-
-[TP8とPDの比較結果、テスト環境と条件 →](docs/BENCHMARKS-TP8-vs-PD.ja.md)
+256並列では、最初のトークンまでの時間（P95）はコードで17.20秒から14.03秒に短縮し、文章では17.25秒から18.97秒に延びました。 [並列数別のスループット、P95と長文テストの結果 →](docs/BENCHMARKS-TP8-vs-PD.ja.md)
 
 ## GHCRの事前ビルド済みイメージ
 
@@ -32,9 +30,3 @@ DeepSeek V4.1 Flashのデプロイ例と構成も公開しています。上流�
 - [TP8とPDの性能比較レポート](docs/BENCHMARKS-TP8-vs-PD.ja.md)
 - [メンテナンスとリリース手順](RELEASE.md)
 - [GitHub Releases](https://github.com/yimoxzy/vllm-sm80/releases)
-
-## 測定上の注意
-
-ここで示すのは、A100-2の単一の運用記録です。TP8とPDを各1回実行しており、個別の最適化の効果を切り分けるものではありません。他のハードウェアやトラフィックでの性能保証でもありません。PDの同時実行数96におけるTP8比較値、リクエスト単位の生トレース、ベンチマークドライバーは保存されていません。実運用テレメトリーは別日のもので、制御されたベンチマークではありません。
-
-これは単一のテスト環境におけるTP8とPD全体の構成比較で、各構成を1回ずつ測定しています。特定の最適化の寄与を分離するものでも、他のハードウェアやワークロードでの性能保証でもありません。PDの同時実行数96におけるTP8比較値、リクエストごとの生トレース、ベンチマークドライバーは保存されていません。

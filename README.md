@@ -6,11 +6,11 @@ This is [yimoxzy's distribution](https://github.com/yimoxzy/vllm-sm80) of [canoz
 
 ## TP8 vs. PD on 8× A100 80 GB
 
-The same 8× A100 test setup compared one tensor-parallel instance (TP8) with a split deployment (PD, 2 GPUs for prefill and 6 for decode). **At 256 concurrent requests, PD delivered 59–60% more output tokens per second.** On a separate cold 999,541-token input, time to first token fell from **543 s to 190 s**.
+Across eight concurrency levels, PD reached its highest measured throughput at **96 concurrent requests** for both prose (**2,418 tok/s**) and code (**3,388 tok/s**). At 256, PD delivered **59–60% more output tokens per second** than TP8.
 
-[![Output throughput at concurrency 256. Prose went from 1,337 to 2,134 tok/s and code from 1,891 to 3,007 tok/s.](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.md)
+[![TP8 and PD throughput across eight concurrency levels for prose and code](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.md)
 
-P95 time to first token at the same concurrency **rose from 17.25 s to 18.97 s for prose** and fell from 17.20 s to 14.03 s for code. [Full TP8 vs. PD comparison and test conditions →](docs/BENCHMARKS-TP8-vs-PD.md)
+At 256, PD reduced P95 time to first token for code (17.20 → 14.03 s) but increased it for prose (17.25 → 18.97 s). [Results by concurrency, P95 latency and long-context tests →](docs/BENCHMARKS-TP8-vs-PD.md)
 
 ## Prebuilt Images (GHCR)
 

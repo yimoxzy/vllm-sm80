@@ -1,27 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" role="img" aria-labelledby="title desc">
-  <title id="title">A100 DeepSeek V4.1 Flash measured throughput</title>
-  <desc id="desc">At concurrency 256, prose throughput was 1,337 tokens per second on TP8 and 2,134 on PD. Code throughput was 1,891 on TP8 and 3,007 on PD.</desc>
-  <rect width="1000" height="370" rx="18" fill="#f6f8fb"/>
-  <text x="40" y="48" fill="#111c32" font-family="Arial,sans-serif" font-size="25" font-weight="700">DeepSeek V4.1 Flash · TP8 vs PD (2P+6D)</text>
-  <text x="40" y="76" fill="#45566d" font-family="Arial,sans-serif" font-size="16">8 × A100 80 GB · concurrency 256 · aggregate tokens per second</text>
-  <g font-family="Arial,sans-serif" font-size="16" fill="#33445c">
-    <text x="40" y="137" font-weight="700">Prose</text>
-    <text x="40" y="267" font-weight="700">Code</text>
-    <text x="132" y="125">TP8</text><text x="132" y="175">PD</text>
-    <text x="132" y="255">TP8</text><text x="132" y="305">PD</text>
-  </g>
-  <g>
-    <rect x="190" y="104" width="267.4" height="30" rx="5" fill="#8a9bb2"/>
-    <rect x="190" y="154" width="426.8" height="30" rx="5" fill="#1666c1"/>
-    <rect x="190" y="234" width="378.2" height="30" rx="5" fill="#8a9bb2"/>
-    <rect x="190" y="284" width="601.4" height="30" rx="5" fill="#1666c1"/>
-  </g>
-  <g fill="#172a44" font-family="Arial,sans-serif" font-size="17" font-weight="700">
-    <text x="470" y="125">1,337</text><text x="629" y="175">2,134</text>
-    <text x="581" y="255">1,891</text><text x="804" y="305">3,007</text>
-  </g>
-  <g fill="#0e5ba8" font-family="Arial,sans-serif" font-size="16" font-weight="700">
-    <text x="730" y="175">+59.6%</text><text x="892" y="305">+59.0%</text>
-  </g>
-  <text x="40" y="350" fill="#52637a" font-family="Arial,sans-serif" font-size="13">Single-host synthetic workload. First-token latency and detailed conditions are in the benchmark report.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 468" role="img" aria-labelledby="title desc">
+<title id="title">DeepSeek V4.1 Flash | TP8 vs PD (2P+6D)</title>
+<desc id="desc">Paired output throughput by concurrency. PD peaks at 96 concurrent requests in both workloads. The linked tables give exact values and P95 time to first token.</desc>
+<rect width="1160" height="468" rx="16" fill="#f6f9fc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132c44">
+<text x="32" y="42" text-anchor="start" font-size="25" font-weight="700" fill="#132c44">DeepSeek V4.1 Flash  /  8 × A100 80 GB</text>
+<text x="32" y="73" text-anchor="start" font-size="17" font-weight="400" fill="#425c73">Aggregate output (tok/s)   ·   512 input tokens   ·   192 output tokens per request</text>
+<rect x="845" y="27" width="21" height="17" rx="3" fill="#526881"/>
+<text x="874" y="42" text-anchor="start" font-size="18" font-weight="700" fill="#132c44">TP8</text>
+<rect x="945" y="27" width="21" height="17" rx="3" fill="#036cba"/>
+<text x="974" y="42" text-anchor="start" font-size="18" font-weight="700" fill="#132c44">PD (2P+6D)</text>
+<text x="76" y="119" text-anchor="start" font-size="21" font-weight="700" fill="#132c44">Prose</text>
+<text x="65" y="380.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">0</text>
+<path d="M76 375.0h480" stroke="#cbd7e2"/>
+<text x="65" y="314.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">1,000</text>
+<path d="M76 309.0h480" stroke="#cbd7e2"/>
+<text x="65" y="248.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">2,000</text>
+<path d="M76 243.0h480" stroke="#cbd7e2"/>
+<text x="65" y="182.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">3,000</text>
+<path d="M76 177.0h480" stroke="#cbd7e2"/>
+<text x="106" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">1</text>
+<rect x="86" y="364.7660" width="18" height="10.2340" fill="#526881"><title>Prose, c=1, TP8: 155.06 tok/s</title></rect>
+<rect x="108" y="365.3323" width="18" height="9.6677" fill="#036cba"><title>Prose, c=1, PD: 146.48 tok/s</title></rect>
+<text x="166" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">8</text>
+<rect x="146" y="351.9099" width="18" height="23.0901" fill="#526881"><title>Prose, c=8, TP8: 349.85 tok/s</title></rect>
+<rect x="168" y="333.5784" width="18" height="41.4216" fill="#036cba"><title>Prose, c=8, PD: 627.60 tok/s</title></rect>
+<text x="226" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">24</text>
+<rect x="206" y="339.1910" width="18" height="35.8090" fill="#526881"><title>Prose, c=24, TP8: 542.56 tok/s</title></rect>
+<rect x="228" y="295.9214" width="18" height="79.0786" fill="#036cba"><title>Prose, c=24, PD: 1,198.16 tok/s</title></rect>
+<text x="286" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">48</text>
+<rect x="266" y="329.5920" width="18" height="45.4080" fill="#526881"><title>Prose, c=48, TP8: 688.00 tok/s</title></rect>
+<rect x="288" y="252.9535" width="18" height="122.0465" fill="#036cba"><title>Prose, c=48, PD: 1,849.19 tok/s</title></rect>
+<text x="346" y="401" text-anchor="middle" font-size="16" font-weight="700" fill="#132c44">96</text>
+<rect x="326" y="307.9011" width="18" height="67.0989" fill="#526881"><title>Prose, c=96, TP8: 1,016.65 tok/s</title></rect>
+<rect x="348" y="215.3902" width="18" height="159.6098" fill="#036cba"><title>Prose, c=96, PD: 2,418.33 tok/s</title></rect>
+<text x="357" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#036cba">2,418</text>
+<text x="406" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">144</text>
+<rect x="386" y="297.4612" width="18" height="77.5388" fill="#526881"><title>Prose, c=144, TP8: 1,174.83 tok/s</title></rect>
+<rect x="408" y="245.5859" width="18" height="129.4141" fill="#036cba"><title>Prose, c=144, PD: 1,960.82 tok/s</title></rect>
+<text x="466" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">192</text>
+<rect x="446" y="294.0424" width="18" height="80.9576" fill="#526881"><title>Prose, c=192, TP8: 1,226.63 tok/s</title></rect>
+<rect x="468" y="226.6775" width="18" height="148.3225" fill="#036cba"><title>Prose, c=192, PD: 2,247.31 tok/s</title></rect>
+<text x="526" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">256</text>
+<rect x="506" y="286.7659" width="18" height="88.2341" fill="#526881"><title>Prose, c=256, TP8: 1,336.88 tok/s</title></rect>
+<rect x="528" y="234.1408" width="18" height="140.8592" fill="#036cba"><title>Prose, c=256, PD: 2,134.23 tok/s</title></rect>
+<text x="316" y="441" text-anchor="middle" font-size="16" font-weight="400" fill="#425c73">Concurrent requests</text>
+<text x="642" y="119" text-anchor="start" font-size="21" font-weight="700" fill="#132c44">Code</text>
+<text x="631" y="380.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">0</text>
+<path d="M642 375.0h480" stroke="#cbd7e2"/>
+<text x="631" y="314.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">1,000</text>
+<path d="M642 309.0h480" stroke="#cbd7e2"/>
+<text x="631" y="248.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">2,000</text>
+<path d="M642 243.0h480" stroke="#cbd7e2"/>
+<text x="631" y="182.0" text-anchor="end" font-size="14" font-weight="400" fill="#425c73">3,000</text>
+<path d="M642 177.0h480" stroke="#cbd7e2"/>
+<text x="672" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">1</text>
+<rect x="652" y="365.0855" width="18" height="9.9145" fill="#526881"><title>Code, c=1, TP8: 150.22 tok/s</title></rect>
+<rect x="674" y="355.9300" width="18" height="19.0700" fill="#036cba"><title>Code, c=1, PD: 288.94 tok/s</title></rect>
+<text x="732" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">8</text>
+<rect x="712" y="329.5583" width="18" height="45.4417" fill="#526881"><title>Code, c=8, TP8: 688.51 tok/s</title></rect>
+<rect x="734" y="303.7840" width="18" height="71.2160" fill="#036cba"><title>Code, c=8, PD: 1,079.03 tok/s</title></rect>
+<text x="792" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">24</text>
+<rect x="772" y="313.1679" width="18" height="61.8321" fill="#526881"><title>Code, c=24, TP8: 936.85 tok/s</title></rect>
+<rect x="794" y="244.7695" width="18" height="130.2305" fill="#036cba"><title>Code, c=24, PD: 1,973.19 tok/s</title></rect>
+<text x="852" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">48</text>
+<rect x="832" y="298.1958" width="18" height="76.8042" fill="#526881"><title>Code, c=48, TP8: 1,163.70 tok/s</title></rect>
+<rect x="854" y="185.9892" width="18" height="189.0108" fill="#036cba"><title>Code, c=48, PD: 2,863.80 tok/s</title></rect>
+<text x="912" y="401" text-anchor="middle" font-size="16" font-weight="700" fill="#132c44">96</text>
+<rect x="892" y="271.3866" width="18" height="103.6134" fill="#526881"><title>Code, c=96, TP8: 1,569.90 tok/s</title></rect>
+<rect x="914" y="151.3682" width="18" height="223.6318" fill="#036cba"><title>Code, c=96, PD: 3,388.36 tok/s</title></rect>
+<text x="923" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#036cba">3,388</text>
+<text x="972" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">144</text>
+<rect x="952" y="259.1258" width="18" height="115.8742" fill="#526881"><title>Code, c=144, TP8: 1,755.67 tok/s</title></rect>
+<rect x="974" y="175.0451" width="18" height="199.9549" fill="#036cba"><title>Code, c=144, PD: 3,029.62 tok/s</title></rect>
+<text x="1032" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">192</text>
+<rect x="1012" y="255.3473" width="18" height="119.6527" fill="#526881"><title>Code, c=192, TP8: 1,812.92 tok/s</title></rect>
+<rect x="1034" y="162.1685" width="18" height="212.8315" fill="#036cba"><title>Code, c=192, PD: 3,224.72 tok/s</title></rect>
+<text x="1092" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#132c44">256</text>
+<rect x="1072" y="250.2230" width="18" height="124.7770" fill="#526881"><title>Code, c=256, TP8: 1,890.56 tok/s</title></rect>
+<rect x="1094" y="176.5433" width="18" height="198.4567" fill="#036cba"><title>Code, c=256, PD: 3,006.92 tok/s</title></rect>
+<text x="882" y="441" text-anchor="middle" font-size="16" font-weight="400" fill="#425c73">Concurrent requests</text>
+</g></svg>
