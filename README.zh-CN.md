@@ -10,7 +10,7 @@
 
 在相同的 8×A100 测试环境下，对 DeepSeek V4.1 Flash 的 TP8 单实例与 PD（2 张 Prefill、6 张 Decode）部署进行了比较。**256 并发时，PD 输出吞吐量提高了 59%～60%。** 另一次 999,541 token 冷启动测试中，首字从 **543 秒降至 190 秒**。
 
-[![256 并发下的输出吞吐量：散文 TP8 为 1,337、PD 为 2,134 token/s；代码 TP8 为 1,891、PD 为 3,007 token/s。](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
+[![256 并发下的输出吞吐量：散文 TP8 为 1,337、PD 为 2,134 token/s；代码 TP8 为 1,891、PD 为 3,007 token/s。](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 
 **首字延迟并非全面下降：** 256 并发散文负载 P95 从 17.25 秒增至 18.97 秒；代码负载则从 17.20 秒降至 14.03 秒。
 

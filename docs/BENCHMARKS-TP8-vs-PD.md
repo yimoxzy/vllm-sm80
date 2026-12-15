@@ -27,7 +27,7 @@ Throughput is aggregate generated tokens per second across the server. The short
 | 96 | Prose | not recorded | 2,418 | TP8 comparison unavailable |
 | 96 | Code | not recorded | 3,388 | TP8 comparison unavailable |
 
-![Measured aggregate output throughput at concurrency 256](BENCHMARKS-YIMOXZY-A100-2-throughput.svg)
+![Measured aggregate output throughput at concurrency 256](BENCHMARKS-TP8-vs-PD-throughput.svg)
 
 ## Time to first token
 

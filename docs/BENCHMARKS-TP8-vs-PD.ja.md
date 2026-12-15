@@ -31,7 +31,7 @@
 | 96 | 文章 | 未記録 | 2,418 | PDのみ記録 |
 | 96 | コード | 未記録 | 3,388 | PDのみ記録 |
 
-![同時実行数256での生成スループット](BENCHMARKS-YIMOXZY-A100-2-throughput.svg)
+![同時実行数256での生成スループット](BENCHMARKS-TP8-vs-PD-throughput.svg)
 
 ## 初回トークン遅延（TTFT）
 

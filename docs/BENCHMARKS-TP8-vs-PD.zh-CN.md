@@ -29,7 +29,7 @@
 | 96 | 散文 | 未记录 | 2,418 | 仅有 PD 数据 |
 | 96 | 代码 | 未记录 | 3,388 | 仅有 PD 数据 |
 
-![256 并发聚合输出吞吐](BENCHMARKS-YIMOXZY-A100-2-throughput.svg)
+![256 并发聚合输出吞吐](BENCHMARKS-TP8-vs-PD-throughput.svg)
 
 ## 首字延迟（TTFT）
 

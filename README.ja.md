@@ -10,7 +10,7 @@
 
 同じ8×A100のテスト構成で、DeepSeek V4.1 FlashのTP8単一インスタンスとPD（Prefill 2基、Decode 6基）を比較しました。**同時実行数256では、PDの生成スループットが59～60%向上しました。** 別途実施した999,541トークンのコールド入力では、最初のトークンまでの時間が**543秒から190秒**になりました。
 
-[![同時実行数256の生成スループット。文章はTP8の1,337からPDの2,134 tokens/s、コードは1,891から3,007 tokens/s。](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.ja.md)
+[![同時実行数256の生成スループット。文章はTP8の1,337からPDの2,134 tokens/s、コードは1,891から3,007 tokens/s。](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.ja.md)
 
 **初回トークン遅延が一律に改善するわけではありません。** 同時実行数256の文章ワークロードではP95が17.25秒から18.97秒に増加し、コードでは17.20秒から14.03秒に短縮しました。
 

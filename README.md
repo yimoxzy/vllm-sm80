@@ -8,7 +8,7 @@ This is [yimoxzy's distribution](https://github.com/yimoxzy/vllm-sm80) of [canoz
 
 The same 8× A100 test setup compared one tensor-parallel instance (TP8) with a split deployment (PD, 2 GPUs for prefill and 6 for decode). **At 256 concurrent requests, PD delivered 59–60% more output tokens per second.** On a separate cold 999,541-token input, time to first token fell from **543 s to 190 s**.
 
-[![Output throughput at concurrency 256. Prose went from 1,337 to 2,134 tok/s and code from 1,891 to 3,007 tok/s.](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.md)
+[![Output throughput at concurrency 256. Prose went from 1,337 to 2,134 tok/s and code from 1,891 to 3,007 tok/s.](docs/BENCHMARKS-TP8-vs-PD-throughput.svg)](docs/BENCHMARKS-TP8-vs-PD.md)
 
 P95 time to first token at the same concurrency **rose from 17.25 s to 18.97 s for prose** and fell from 17.20 s to 14.03 s for code. [Full TP8 vs. PD comparison and test conditions →](docs/BENCHMARKS-TP8-vs-PD.md)
 
