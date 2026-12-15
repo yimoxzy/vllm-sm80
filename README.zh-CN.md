@@ -6,15 +6,15 @@
 
 [故障 Issue #12](https://github.com/canoziia/vllm-sm80/issues/12) · [v1.0.0 发布说明](https://github.com/yimoxzy/vllm-sm80/releases/tag/v1.0.0) · [Docker 构建状态](https://github.com/yimoxzy/vllm-sm80/actions/workflows/docker-publish.yml)
 
-## 我们在 8 张 A100 80GB 上的实测
+## 8×A100 80GB：TP8 与 PD 性能对比
 
-在同一台机器上，我们比较了 DeepSeek V4.1 Flash 的 TP8 单实例与 PD（2 张 Prefill、6 张 Decode）部署。**256 并发时，PD 输出吞吐量提高了 59%～60%。** 另一次 999,541 token 冷启动测试中，首字从 **543 秒降至 190 秒**。
+在相同的 8×A100 测试环境下，对 DeepSeek V4.1 Flash 的 TP8 单实例与 PD（2 张 Prefill、6 张 Decode）部署进行了比较。**256 并发时，PD 输出吞吐量提高了 59%～60%。** 另一次 999,541 token 冷启动测试中，首字从 **543 秒降至 190 秒**。
 
 [![256 并发下的输出吞吐量：散文 TP8 为 1,337、PD 为 2,134 token/s；代码 TP8 为 1,891、PD 为 3,007 token/s。](docs/BENCHMARKS-YIMOXZY-A100-2-throughput.svg)](docs/BENCHMARKS-YIMOXZY-A100-2.zh-CN.md)
 
-**首字延迟并非全面下降：** 256 并发散文负载 P95 从 17.25 秒增至 18.97 秒；代码负载则从 17.20 秒降至 14.03 秒。这些数据是在 v1.0.0 发布前采集的。
+**首字延迟并非全面下降：** 256 并发散文负载 P95 从 17.25 秒增至 18.97 秒；代码负载则从 17.20 秒降至 14.03 秒。
 
-[查看完整实测报告、环境、测试方法和生产统计 →](docs/BENCHMARKS-YIMOXZY-A100-2.zh-CN.md)
+[查看完整 TP8 与 PD 性能对比及测试条件 →](docs/BENCHMARKS-TP8-vs-PD.zh-CN.md)
 
 ## 预构建镜像（GHCR）
 
@@ -35,6 +35,4 @@
 
 ## 测试说明
 
-上述数据来自一组 A100-2 部署记录，TP8 和 PD 各运行一次，不能据此分离某个单项优化的影响，也不代表其他硬件或流量的保证。PD 并发 96 的 TP8 对照值、逐请求原始轨迹和基准驱动程序未保留。生产统计是另一日期的线上流量，并非压测。
-
-2026-12-13 的单日生产记录为 14,533 次请求、非 200 响应为零。**这是修复前的历史统计**；12 月 14 日与 15 日随后出现了 Prefill 崩溃。有关取消与 KV 完成顺序的修复正在跟踪上游的 [调度器 PR #13](https://github.com/canoziia/vllm-sm80/pull/13) 和 [LMCache PR #14](https://github.com/canoziia/vllm-sm80/pull/14)。
+这是一次基于单个测试环境的 TP8 与 PD 整体配置对比；每种配置各运行一次，不能据此分离某个优化项的独立影响，也不代表其他硬件或负载下的性能保证。PD 并发 96 的 TP8 对照值、逐请求原始轨迹和基准驱动程序未保留。
