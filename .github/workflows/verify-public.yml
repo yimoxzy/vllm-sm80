@@ -1,0 +1,55 @@
+name: Verify public images
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        required: true
+        description: Release tag (vMAJOR.MINOR.PATCH)
+      component:
+        type: choice
+        description: Component to verify
+        default: all
+        options: [all, engine, cache, router]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: engine
+            suffix: ''
+          - role: cache
+            suffix: /lmcache-server
+          - role: router
+            suffix: /vllm-router
+    steps:
+      - name: Reclaim space for CUDA layers
+        if: matrix.role != 'router' && (inputs.component == 'all' || inputs.component == matrix.role)
+        uses: jlumbroso/free-disk-space@cf1e78c50ca91e757bab3edc229027eebfc07871
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+      - name: Pull from a clean Docker configuration
+        if: inputs.component == 'all' || inputs.component == matrix.role
+        env:
+          VERSION: ${{ inputs.version }}
+          IMAGE: ghcr.io/${{ github.repository }}${{ matrix.suffix }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          export DOCKER_CONFIG="$(mktemp -d)"
+          echo '{"auths":{}}' > "$DOCKER_CONFIG/config.json"
+          docker pull --platform linux/amd64 "$IMAGE:$VERSION"
+          ref=$(docker image inspect "$IMAGE:$VERSION" --format '{{index .RepoDigests 0}}')
+          rev=$(docker image inspect "$IMAGE:$VERSION" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')
+          [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
+          echo "- \`$ref\` from \`$rev\`" >> "$GITHUB_STEP_SUMMARY"

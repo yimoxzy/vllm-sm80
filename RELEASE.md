@@ -16,6 +16,8 @@ docker pull "$ROUTER_IMAGE"
 
 See [DeepSeek deployment examples](models/deepseek-v4.1-flash/README.md) for hardware, model and environment configuration. Pin the three release digests for reproducible deployments. For rollback, restore the prior three digests together.
 
+Maintainers can run [Verify public images](https://github.com/yimoxzy/vllm-sm80/actions/workflows/verify-public.yml) on `main` with a release tag. It performs real `docker pull` operations using an empty Docker configuration on three isolated Linux runners, without logging in to GHCR.
+
 ## Branches and updates
 
 - `upstream/main` and `upstream/vllm` fast-forward daily at 02:17 UTC, or manually via **Track upstream**. Rewritten histories require manual review. The workflow never merges code into the release branches.
